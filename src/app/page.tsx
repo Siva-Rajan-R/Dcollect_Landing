@@ -3,6 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://dcollect.debuggerstechnologies.com"
+
 interface FormField {
   id: string
   label: string
@@ -109,11 +111,11 @@ export default function LandingPage() {
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <Link href="http://localhost:5173/login" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">
+            <Link href={`${APP_URL}/login`} className="text-sm font-medium text-slate-400 hover:text-white transition-colors">
               Sign In
             </Link>
             <Link 
-              href="http://localhost:5173/register" 
+              href={`${APP_URL}/register`} 
               className="inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 hover:from-blue-500 hover:to-indigo-500 hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               Get Started Free
@@ -150,14 +152,14 @@ export default function LandingPage() {
             </nav>
             <div className="pt-4 border-t border-slate-900 flex flex-col gap-3">
               <Link 
-                href="http://localhost:5173/login" 
+                href={`${APP_URL}/login`} 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-10 items-center justify-center rounded-lg border border-slate-800 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors"
               >
                 Sign In
               </Link>
               <Link 
-                href="http://localhost:5173/register" 
+                href={`${APP_URL}/register`} 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-sm font-semibold text-white shadow-md transition-all"
               >
@@ -195,7 +197,7 @@ export default function LandingPage() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto sm:max-w-none">
               <Link 
-                href="http://localhost:5173/register" 
+                href={`${APP_URL}/register`} 
                 className="w-full sm:w-auto inline-flex h-13 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 text-base font-bold text-white shadow-lg shadow-indigo-500/20 hover:from-blue-500 hover:to-indigo-500 hover:scale-[1.03] active:scale-[0.97] transition-all"
               >
                 Launch Your Workspace
@@ -441,7 +443,7 @@ export default function LandingPage() {
                       {feat.desc}
                     </p>
                   </div>
-                  <Link href="http://localhost:5173/register" className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-indigo-400 transition-colors mt-auto">
+                  <Link href={`${APP_URL}/register`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-indigo-400 transition-colors mt-auto">
                     <span>Configure Workspace</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                   </Link>
@@ -1035,7 +1037,7 @@ export default function LandingPage() {
                     "Standard community support"
                   ],
                   actionText: "Get Started Free",
-                  actionLink: "http://localhost:5173/register",
+                  actionLink: `${APP_URL}/register`,
                   popular: false
                 },
                 {
@@ -1053,7 +1055,7 @@ export default function LandingPage() {
                     "Priority developer support"
                   ],
                   actionText: "Start 14-Day Free Trial",
-                  actionLink: "http://localhost:5173/register",
+                  actionLink: `${APP_URL}/register`,
                   popular: true
                 },
                 {
@@ -1071,7 +1073,7 @@ export default function LandingPage() {
                     "Dedicated account manager support"
                   ],
                   actionText: "Contact Sales",
-                  actionLink: "http://localhost:5173/register",
+                  actionLink: `${APP_URL}/register`,
                   popular: false
                 }
               ].map((tier, i) => (
@@ -1199,7 +1201,7 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-sm mx-auto">
               <Link 
-                href="http://localhost:5173/register" 
+                href={`${APP_URL}/register`} 
                 className="w-full h-12 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-indigo-500/20 hover:from-blue-500 hover:to-indigo-500 hover:scale-[1.03] transition-all"
               >
                 Get Started For Free
@@ -1229,7 +1231,7 @@ export default function LandingPage() {
                 <li><Link href="#playground" className="hover:text-slate-300">Form Construction</Link></li>
                 <li><Link href="#playground" className="hover:text-slate-300">Dynamic QR Routing</Link></li>
                 <li><Link href="#playground" className="hover:text-slate-300">Contactless VCards</Link></li>
-                <li><Link href="http://localhost:5173/register" className="hover:text-slate-300">Team Workspaces</Link></li>
+                <li><Link href={`${APP_URL}/register`} className="hover:text-slate-300">Team Workspaces</Link></li>
               </ul>
             </div>
 
@@ -1246,10 +1248,10 @@ export default function LandingPage() {
             <div>
               <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-4">Security</h4>
               <ul className="space-y-2 text-xs text-slate-500 font-medium">
-                <li><Link href="http://localhost:5173/register" className="hover:text-slate-300">Isolated Storage</Link></li>
-                <li><Link href="http://localhost:5173/register" className="hover:text-slate-300">Granular Roles</Link></li>
-                <li><Link href="http://localhost:5173/register" className="hover:text-slate-300">Access Tokens</Link></li>
-                <li><Link href="http://localhost:5173/register" className="hover:text-slate-300">SLA & Security Audit</Link></li>
+                <li><Link href={`${APP_URL}/register`} className="hover:text-slate-300">Isolated Storage</Link></li>
+                <li><Link href={`${APP_URL}/register`} className="hover:text-slate-300">Granular Roles</Link></li>
+                <li><Link href={`${APP_URL}/register`} className="hover:text-slate-300">Access Tokens</Link></li>
+                <li><Link href={`${APP_URL}/register`} className="hover:text-slate-300">SLA & Security Audit</Link></li>
               </ul>
             </div>
           </div>
@@ -1257,9 +1259,9 @@ export default function LandingPage() {
           <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
             <p>© {new Date().getFullYear()} DCollect Inc. All rights reserved.</p>
             <div className="flex gap-6 font-medium">
-              <Link href="http://localhost:5173/register" className="hover:text-slate-400">Terms of Service</Link>
-              <Link href="http://localhost:5173/register" className="hover:text-slate-400">Privacy Policy</Link>
-              <Link href="http://localhost:5173/register" className="hover:text-slate-400">Security Center</Link>
+              <Link href={`${APP_URL}/register`} className="hover:text-slate-400">Terms of Service</Link>
+              <Link href={`${APP_URL}/register`} className="hover:text-slate-400">Privacy Policy</Link>
+              <Link href={`${APP_URL}/register`} className="hover:text-slate-400">Security Center</Link>
             </div>
           </div>
         </div>
