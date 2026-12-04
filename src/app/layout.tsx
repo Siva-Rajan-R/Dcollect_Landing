@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fredoka } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "DCollect | The Ultimate Workspace for Asset, Form & Card Operations",
-  description: "Create custom no-code forms, track assets via smart QR codes, manage contactless NFC business cards, and streamline operations in one premium collaborative workspace.",
+  title: "DCollect — Unified Workspace Operations Platform",
+  description:
+    "Unify structured forms, dynamic QR & trackable links, digital business cards, multi-currency invoicing, automated email campaigns, assets management, documentation, and task tracking in isolated team workspaces.",
 };
 
 export default function RootLayout({
@@ -25,9 +22,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${fredoka.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+        {children}
+      </body>
     </html>
   );
 }

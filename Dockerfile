@@ -16,14 +16,13 @@ FROM node:22-alpine AS runner
 
 WORKDIR /app
 
+ARG PORT
 ENV NODE_ENV=production \
-    PORT=3000 \
-    HOSTNAME=0.0.0.0
+    HOSTNAME=0.0.0.0 \
+    BUILD_PORT=$PORT
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-EXPOSE 3000
-
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "export PORT=\"${PORT:-$BUILD_PORT}\"; if [ -z \"$PORT\" ]; then echo 'Error: PORT must be assigned via runtime env (-e PORT=...) or build arg (--build-arg PORT=...).' >&2; exit 1; fi; exec node server.js"]
