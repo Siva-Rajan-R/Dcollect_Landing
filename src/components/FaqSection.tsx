@@ -39,41 +39,55 @@ export function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-blue-700 block mb-3">
-              06 / FAQ
+              FAQ
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-slate-900">
-              Technical & operational questions.
+              How does it all work?
             </h2>
             <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-              Clear answers on workspace isolation, routing, billing integrations, and access policies.
+              See how DCollect handles workspace access, link routing, and billing.
             </p>
           </div>
 
           <div className="lg:col-span-8 divide-y divide-slate-200 border-t border-b border-slate-200">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
+              const answerId = `faq-answer-${idx + 1}`;
               return (
                 <div key={item.q}>
                   <button
                     type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    onClick={() => setOpenIndex((current) => current === idx ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left hover:text-blue-700 transition-colors"
+                    aria-controls={answerId}
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg py-5 text-left text-slate-900 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:text-blue-700 motion-safe:transition-colors"
                   >
-                    <span className="text-[15px] font-semibold text-slate-900">
+                    <span className="text-[15px] font-semibold">
                       {item.q}
                     </span>
-                    <ChevronDownIcon
-                      className={`w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-blue-700" : ""
-                      }`}
-                    />
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 group-hover:border-blue-200 group-hover:text-blue-700 group-aria-expanded:rotate-180 group-aria-expanded:border-blue-200 group-aria-expanded:bg-blue-50 group-aria-expanded:text-blue-700 motion-safe:transition-[rotate,color,background-color,border-color] motion-safe:duration-[280ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <ChevronDownIcon className="size-3.5" />
+                    </span>
                   </button>
-                  {isOpen && (
-                    <div className="pb-5 pr-8 text-sm text-slate-600 leading-relaxed">
-                      {item.a}
+                  <div
+                    id={answerId}
+                    inert={!isOpen}
+                    className={`grid motion-safe:transition-[grid-template-rows] ${
+                      isOpen
+                        ? "grid-rows-[1fr] motion-safe:duration-[320ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        : "grid-rows-[0fr] motion-safe:duration-[260ms] motion-safe:ease-in-out"
+                    }`}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p className={`pb-5 pr-8 text-sm leading-relaxed text-slate-600 motion-safe:transition-[opacity,translate] ${
+                        isOpen
+                          ? "translate-y-0 opacity-100 motion-safe:delay-50 motion-safe:duration-[240ms] motion-safe:ease-out"
+                          : "-translate-y-1 opacity-0 motion-safe:duration-[160ms] motion-safe:ease-in"
+                      }`}>
+                        {item.a}
+                      </p>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

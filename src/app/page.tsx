@@ -8,12 +8,13 @@ import { EarlyAccessSection } from "@/components/EarlyAccessSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 
-const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL || "https://dcollect.debuggerstechnologies.com";
+const APP_URL = (
+  process.env.NEXT_PUBLIC_APP_URL || "https://dcollect.debuggerstechnologies.com"
+).replace(/\/+$/, "");
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white pb-[calc(4rem+env(safe-area-inset-bottom))] text-slate-900 md:pb-0">
       <Navbar appUrl={APP_URL} />
       <main className="flex-1">
         <HeroSection appUrl={APP_URL} />

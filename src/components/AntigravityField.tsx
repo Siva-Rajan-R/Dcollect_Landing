@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+const TILE_PADDING = 12;
+
 type ArtifactKind =
   | "files"
   | "forms"
@@ -23,8 +25,7 @@ interface FloatingArtifact {
   swayPhase: number;
   swaySpeed: number;
   alpha: number;
-  kind: ArtifactKind;
-  isAccent: boolean;
+  tile: HTMLCanvasElement;
 }
 
 const ARTIFACT_KINDS: ArtifactKind[] = [
@@ -215,12 +216,51 @@ function drawArtifactGlyph(
   }
 }
 
+function createTile(kind: ArtifactKind, size: number, featured: boolean, pixelRatio: number) {
+  const tile = document.createElement("canvas");
+  const side = size + TILE_PADDING * 2;
+  tile.width = tile.height = Math.ceil(side * pixelRatio);
+  const ctx = tile.getContext("2d");
+  if (!ctx) return tile;
+
+  const scale = tile.width / side;
+  const half = size / 2;
+  const radius = size * 0.28;
+  ctx.setTransform(scale, 0, 0, scale, tile.width / 2, tile.height / 2);
+
+  const fill = ctx.createLinearGradient(-half, -half, half, half);
+  fill.addColorStop(0, featured ? "#eff5ff" : "#f7faff");
+  fill.addColorStop(1, featured ? "#b7d0ff" : "#e0edff");
+  ctx.fillStyle = fill;
+  ctx.shadowColor = "rgba(29, 78, 216, 0.28)";
+  ctx.shadowBlur = 9 * scale;
+  ctx.shadowOffsetY = 3 * scale;
+  drawRoundedRect(ctx, -half, -half, size, size, radius);
+  ctx.fill();
+
+  ctx.shadowColor = "transparent";
+  ctx.strokeStyle = featured ? "#91b6fa" : "#c3d8fa";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  const sheen = ctx.createLinearGradient(0, -half, 0, half);
+  sheen.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+  sheen.addColorStop(0.75, "rgba(255, 255, 255, 0.12)");
+  ctx.strokeStyle = sheen;
+  drawRoundedRect(ctx, -half + 2, -half + 2, size - 4, size - 4, radius - 2);
+  ctx.stroke();
+
+  drawArtifactGlyph(ctx, kind, size, featured ? "#204db4" : "#435c8b", "#3975e3");
+  return tile;
+}
+
 export function AntigravityField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const parent = canvas?.parentElement;
+    if (!canvas || !parent) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -231,66 +271,68 @@ export function AntigravityField() {
     let animationId = 0;
     let width = 0;
     let height = 0;
+    let pixelRatio = 0;
     const mouse = { x: -9999, y: -9999, active: false };
     let artifacts: FloatingArtifact[] = [];
 
+    // Pre-render tile gradients, shadows and glyphs once per size and pixel ratio.
+    const tiles = new Map<string, HTMLCanvasElement>();
     const initArtifacts = () => {
-      const count = Math.min(28, Math.max(14, Math.floor((width * height) / 48000)));
-      artifacts = Array.from({ length: count }, (_, idx) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.14,
-        vy: -(0.16 + Math.random() * 0.24),
-        size: 28 + (idx % 3) * 5,
-        angle: (Math.random() - 0.5) * 0.26,
-        spin: (Math.random() - 0.5) * 0.0022,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.008 + Math.random() * 0.008,
-        alpha: idx % 3 === 0 ? 0.52 : 0.34 + Math.random() * 0.14,
-        kind: ARTIFACT_KINDS[idx % ARTIFACT_KINDS.length],
-        isAccent: idx % 3 === 0,
-      }));
+      const count = Math.min(27, Math.max(10, Math.floor((width * height) / 48000)));
+      artifacts = Array.from({ length: count }, (_, index) => {
+        const featured = index % 3 === 0;
+        const size = featured ? 42 : 28 + (index % 2) * 6;
+        const kind = ARTIFACT_KINDS[index % ARTIFACT_KINDS.length];
+        const key = `${kind}:${size}`;
+        let tile = tiles.get(key);
+        if (!tile) {
+          tile = createTile(kind, size, featured, pixelRatio);
+          tiles.set(key, tile);
+        }
+
+        return {
+          x: Math.random() * width,
+          y: ((index + Math.random()) / count) * height,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -(0.16 + Math.random() * 0.24),
+          size,
+          angle: (Math.random() - 0.5) * 0.38,
+          spin: (Math.random() - 0.5) * 0.0022,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.008 + Math.random() * 0.008,
+          alpha: featured ? 0.77 : 0.51 + Math.random() * 0.13,
+          tile,
+        };
+      });
     };
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = parent.clientWidth;
-      height = parent.clientHeight;
+      const nextWidth = parent.clientWidth;
+      const nextHeight = parent.clientHeight;
+      if (width === nextWidth && height === nextHeight && pixelRatio === dpr) return;
+
+      width = nextWidth;
+      height = nextHeight;
+      if (pixelRatio !== dpr) tiles.clear();
+      pixelRatio = dpr;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initArtifacts();
+      drawStatic();
     };
 
-    const renderArtifact = (a: FloatingArtifact) => {
+    const renderArtifact = (artifact: FloatingArtifact) => {
+      const side = artifact.size + TILE_PADDING * 2;
+      const edge = Math.min(1, Math.abs(artifact.x / width - 0.5) * 2);
       ctx.save();
-      ctx.translate(a.x, a.y);
-      ctx.rotate(a.angle);
-      ctx.globalAlpha = a.alpha;
-
-      const half = a.size / 2;
-
-      // Mini translucent artifact tile
-      drawRoundedRect(ctx, -half, -half, a.size, a.size, 8);
-      ctx.fillStyle = a.isAccent
-        ? "rgba(239, 246, 255, 0.85)"
-        : "rgba(248, 250, 252, 0.88)";
-      ctx.fill();
-
-      ctx.strokeStyle = a.isAccent
-        ? "rgba(147, 197, 253, 0.85)"
-        : "rgba(203, 213, 225, 0.85)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      const strokeColor = a.isAccent ? "#1D4ED8" : "#64748B";
-      const accentColor = a.isAccent ? "#2563EB" : "#94A3B8";
-      drawArtifactGlyph(ctx, a.kind, a.size, strokeColor, accentColor);
-
+      ctx.translate(artifact.x, artifact.y);
+      ctx.rotate(artifact.angle);
+      ctx.globalAlpha = artifact.alpha * (0.68 + edge * 0.32);
+      ctx.drawImage(artifact.tile, -side / 2, -side / 2, side, side);
       ctx.restore();
     };
 
@@ -356,22 +398,32 @@ export function AntigravityField() {
       mouse.active = false;
     };
 
-    resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(parent);
 
-    if (prefersReducedMotion) {
-      drawStatic();
-    } else {
-      animationId = window.requestAnimationFrame(tick);
+    let visibilityObserver: IntersectionObserver | undefined;
+    if (!prefersReducedMotion) {
+      visibilityObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          if (!animationId) animationId = window.requestAnimationFrame(tick);
+        } else {
+          window.cancelAnimationFrame(animationId);
+          animationId = 0;
+          handleMouseLeave();
+        }
+      });
+      visibilityObserver.observe(canvas);
+      parent.addEventListener("mousemove", handleMouseMove, { passive: true });
+      parent.addEventListener("mouseleave", handleMouseLeave);
     }
 
+    resize();
     return () => {
       window.cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      resizeObserver.disconnect();
+      visibilityObserver?.disconnect();
+      parent.removeEventListener("mousemove", handleMouseMove);
+      parent.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 

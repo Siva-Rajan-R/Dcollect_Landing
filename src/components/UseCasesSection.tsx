@@ -41,10 +41,10 @@ export function UseCasesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-blue-700 block mb-3">
-            04 / Industry Deployments
+            Use Cases
           </span>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-            Designed for teams bridging physical operations and digital records.
+            From the first scan to the next step.
           </h2>
         </div>
 

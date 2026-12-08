@@ -126,12 +126,12 @@ export function EarlyAccessSection({ appUrl }: EarlyAccessSectionProps) {
         {/* Centered Header */}
         <div className="text-center max-w-2xl mx-auto space-y-4 mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] text-slate-900 leading-[1.1]">
-            Currently free for our{" "}
-            <span className="text-blue-700">first {seatCount} customers.</span>
+            Start free with{" "}
+            <span className="text-blue-700">all eight tools.</span>
           </h2>
 
           <p className="text-base text-slate-600 leading-relaxed">
-            During our launch window, the first 100 organizations receive complete, unrestricted access to all eight DCollect modules in an isolated workspace.
+            The first 100 organizations get every DCollect module free in their own workspace during the launch window.
           </p>
         </div>
 
@@ -217,7 +217,7 @@ export function EarlyAccessSection({ appUrl }: EarlyAccessSectionProps) {
               <span className="pointer-events-none absolute inset-y-0 w-12 bg-white/20 animate-sheen" />
             </Link>
             <p className="text-xs text-slate-500">
-              *Terms and conditions apply.
+              <a href={`${appUrl}/terms`} className="underline underline-offset-2 hover:text-slate-900">Terms and conditions</a> apply.
             </p>
           </div>
         </div>

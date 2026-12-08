@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka } from "next/font/google";
+import { ThemeFavicon } from "@/components/ThemeFavicon";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -25,6 +26,7 @@ export default function RootLayout({
       className={`${fredoka.variable} ${fredoka.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+        <ThemeFavicon />
         {children}
       </body>
     </html>

@@ -1,0 +1,4 @@
+.stage {
+  width: 100%;
+  height: clamp(9rem, 44vw, 12rem);
+}

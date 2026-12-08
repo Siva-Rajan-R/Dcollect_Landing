@@ -12,7 +12,6 @@ import {
 
 interface PillarSpec {
   id: string;
-  code: string;
   tabLabel: string;
   title: string;
   subtitle: string;
@@ -27,7 +26,6 @@ interface PillarSpec {
 const pillars: PillarSpec[] = [
   {
     id: "capture",
-    code: "PILLAR 01",
     tabLabel: "Forms & Relational Records",
     title: "Structured Data Capture with Relational Records",
     subtitle: "Public Intake, Validation & Paginated Record Tables",
@@ -51,7 +49,6 @@ const pillars: PillarSpec[] = [
   },
   {
     id: "routing",
-    code: "PILLAR 02",
     tabLabel: "Dynamic QR, Trackable Links & Cards",
     title: "Dynamic QR & Trackable Links with Digital Identity Cards",
     subtitle: "Mutable Physical-to-Digital Routing & Telemetry",
@@ -75,7 +72,6 @@ const pillars: PillarSpec[] = [
   },
   {
     id: "revenue",
-    code: "PILLAR 03",
     tabLabel: "Invoicing & Email Automation",
     title: "Multi-Currency Invoicing & Automated Email Campaigns",
     subtitle: "Financial Billing Directly Coupled to Outreach",
@@ -99,7 +95,6 @@ const pillars: PillarSpec[] = [
   },
   {
     id: "execution",
-    code: "PILLAR 04",
     tabLabel: "Docs & Task Tracking",
     title: "Connected Documentation & Cross-Entity Task Tracking",
     subtitle: "Context-Aware Execution Across Every Operational Record",
@@ -123,7 +118,6 @@ const pillars: PillarSpec[] = [
   },
   {
     id: "assets",
-    code: "PILLAR 05",
     tabLabel: "Assets Management",
     title: "Centralized Assets Management & Access Governance",
     subtitle: "MinIO Object Storage, Auto-Folders & 3-Tier File Permissions",
@@ -158,14 +152,14 @@ export function ModuleExplorer() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-blue-700 block mb-3">
-              02 / Platform Capabilities
+              The Toolkit
             </span>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-              Engineered as interconnected primitives, not isolated widgets.
+              Pick a tool. See what it can do.
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
-            Select a capability pillar below to inspect how DCollect models data, routes physical touchpoints, and automates operations.
+            Explore how DCollect handles everything from your first form submission to the next invoice or automated follow-up.
           </p>
         </div>
 
@@ -196,14 +190,7 @@ export function ModuleExplorer() {
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span
-                      className={`font-mono text-[10px] uppercase tracking-wider block ${
-                        isSelected ? "text-blue-700" : "text-slate-400"
-                      }`}
-                    >
-                      {pillar.code}
-                    </span>
-                    <span className="text-sm font-semibold text-slate-900 block mt-0.5">
+                    <span className="block text-sm font-semibold text-slate-900">
                       {pillar.tabLabel}
                     </span>
                     <span className="text-xs text-slate-500 block mt-0.5 line-clamp-1">
@@ -223,9 +210,6 @@ export function ModuleExplorer() {
                   <ActiveIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-blue-700 block">
-                    {active.code}
-                  </span>
                   <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
                     {active.title}
                   </h3>
