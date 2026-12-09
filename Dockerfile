@@ -8,7 +8,9 @@ RUN npm ci
 COPY . .
 
 ARG NEXT_PUBLIC_APP_URL=https://dcollect.debuggerstechnologies.com
-ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+ARG NEXT_PUBLIC_API_URL=https://api.dcollect.debuggerstechnologies.com/api/v1
+ENV NEXT_PUBLIC_API_URL=
+ENV NEXT_PUBLIC_APP_URL=
 
 RUN npm run build
 

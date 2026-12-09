@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "@/components/icons";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col items-center justify-center px-4 text-center">
+    <div className="min-h-72 py-16 flex-1 bg-white text-slate-900 flex flex-col items-center justify-center px-4 text-center">
       <div className="mb-6">
         <DCollectLogo />
       </div>

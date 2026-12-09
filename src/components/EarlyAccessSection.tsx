@@ -209,7 +209,7 @@ export function EarlyAccessSection({ appUrl }: EarlyAccessSectionProps) {
           {/* Centered CTA Footer */}
           <div className="px-6 py-7 bg-white flex flex-col items-center text-center gap-2.5">
             <Link
-              href={`${appUrl}/register`}
+              href={`${appUrl}/signin`}
               className="group relative overflow-hidden inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-7 text-sm font-medium text-white shadow-xs hover:bg-blue-800 transition-colors"
             >
               <span className="relative z-10">Claim free early access</span>

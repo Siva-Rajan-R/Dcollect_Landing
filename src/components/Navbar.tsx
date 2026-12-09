@@ -120,17 +120,18 @@ export function Navbar({ appUrl }: NavbarProps) {
                 {item.label}
               </a>
             ))}
+            <Link href="/contact" className="flex h-16 items-center transition-colors hover:text-blue-700">Contact</Link>
           </nav>
 
           <div className="hidden md:flex shrink-0 items-center gap-3">
             <Link
-              href={`${appUrl}/login`}
+              href={`${appUrl}/signin`}
               className="px-3.5 py-2 text-[13.5px] font-medium text-slate-600 hover:text-slate-900 transition-colors"
             >
               Sign in
             </Link>
             <Link
-              href={`${appUrl}/register`}
+              href={`${appUrl}/signin`}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-700 px-4 text-[13.5px] font-medium text-white shadow-xs hover:bg-blue-800 transition-colors"
             >
               <span>Get started</span>
@@ -171,17 +172,18 @@ export function Navbar({ appUrl }: NavbarProps) {
                 <span className="underline-offset-4 group-aria-[current=location]:underline">{label}</span>
               </a>
             ))}
+            <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50">Contact</Link>
           </nav>
           <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-2.5">
             <Link
-              href={`${appUrl}/login`}
+              href={`${appUrl}/signin`}
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center justify-center rounded-lg border border-slate-300 text-sm font-medium text-slate-800 hover:bg-slate-50"
             >
               Sign in
             </Link>
             <Link
-              href={`${appUrl}/register`}
+              href={`${appUrl}/signin`}
               onClick={() => setMobileOpen(false)}
               className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-blue-700 text-sm font-medium text-white hover:bg-blue-800"
             >

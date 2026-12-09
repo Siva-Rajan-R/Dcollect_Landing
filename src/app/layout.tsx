@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fredoka } from "next/font/google";
 import { ThemeFavicon } from "@/components/ThemeFavicon";
+import { Footer } from "@/components/Footer";
+import { appUrl } from "./app-url";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -27,7 +29,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
         <ThemeFavicon />
-        {children}
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer appUrl={appUrl} />
       </body>
     </html>
   );

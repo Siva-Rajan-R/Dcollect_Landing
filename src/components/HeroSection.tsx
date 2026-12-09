@@ -22,7 +22,7 @@ export function HeroSection({ appUrl }: HeroSectionProps) {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
             <Link
-              href={`${appUrl}/register`}
+              href={`${appUrl}/signin`}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 text-sm font-medium text-white shadow-xs hover:bg-blue-800 transition-colors"
             >
               <span>Create free workspace</span>
